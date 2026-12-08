@@ -21,6 +21,7 @@ function Page() {
     mcqs: 0,
     coding: 0,
   });
+  const [retrying, setRetrying] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
   const [test, setTest] = useState({
     name: "",
@@ -40,18 +41,21 @@ function Page() {
   const fetchQuestions = async (retry: boolean = false) => {
     if (!generating) setGenerating(true);
     if (retry) setRetryCount((prev) => prev + 1);
+    if (retry) setRetrying(true);
 
     const questionsPresent = query.get("questionsPresent");
     if (questionsPresent !== "1") {
       setLoading(false);
       setGenerating(true);
     }
+
     const token = await generateToken();
 
     if (!token || !token?.data) {
       setErrorMessage("You are not authorized to access this test");
       setLoading(false);
       setGenerating(false);
+      setRetrying(false);
       return;
     }
     localStorage.setItem("heavy-api-token", token.data);
@@ -71,6 +75,7 @@ function Page() {
     }
     setLoading(false);
     setGenerating(false);
+    setRetrying(false);
   };
 
   useEffect(() => {
@@ -81,7 +86,7 @@ function Page() {
       coding,
     });
 
-    if (test.questions.mcqs.length > 0 || generating) return;
+    if (generating) return;
     fetchQuestions();
   }, []);
 
@@ -137,8 +142,12 @@ function Page() {
           <p className="text-muted-foreground">{errorMessage}</p>
           {retryCount < 3 &&
             errorMessage !== "You are not authorized to access this test" && (
-              <Button className="mt-4" onClick={() => fetchQuestions(true)}>
-                Retry
+              <Button
+                className="mt-4"
+                onClick={() => fetchQuestions(true)}
+                disabled={retrying}
+              >
+                {retrying ? <Loader2 className="animate-spin" /> : "Retry"}
               </Button>
             )}
         </div>

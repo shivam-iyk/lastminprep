@@ -34,9 +34,9 @@ function McqCard({ mcq, language, index, value, handleChange }: Props) {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="flex justify-between items-center">
+        <div className="flex flex-1 justify-between items-center">
           <RadioGroup
-            className="flex flex-col gap-5"
+            className="flex flex-1 flex-col gap-5"
             onValueChange={(value) => handleChange(value)}
           >
             {mcq.options?.map((option, idx) => (
@@ -46,14 +46,14 @@ function McqCard({ mcq, language, index, value, handleChange }: Props) {
                   id={`q${index + 1}-o${idx + 1}`}
                   checked={value === option}
                 />
-                <Label htmlFor={`q${index + 1}-o${idx + 1}`}>{option}</Label>
+                <Label htmlFor={`q${index + 1}-o${idx + 1}`} className="flex-1">{option}</Label>
               </div>
             ))}
           </RadioGroup>
           <Button
             variant="outline"
             className="self-end"
-            onClick={() => handleChange("")}
+            onClick={() => handleChange("-1")}
           >
             Clear
           </Button>

@@ -17,7 +17,7 @@ export async function GET() {
 
   try {
     const token = jwt.sign({ _id: user._id }, process.env.JWT_SECRET || "", {
-      expiresIn: "1h",
+      expiresIn: "24h",
     });
 
     if (!token) {

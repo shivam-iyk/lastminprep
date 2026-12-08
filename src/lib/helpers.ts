@@ -12,6 +12,7 @@ export const mcqOptions = ["5", "10", "15", "20"];
 export const codingOptions = ["0", "1", "2", "3", "4", "5"];
 
 export type MCQQuestion = {
+  _id: string;
   question: string;
   options: string[];
   answer: string;
@@ -20,6 +21,7 @@ export type MCQQuestion = {
 };
 
 export type CodingQuestion = {
+  _id: string;
   question: string;
   inputFormat?: string;
   outputFormat?: string;
@@ -29,19 +31,14 @@ export type CodingQuestion = {
 };
 
 export interface CodingAnswer {
+  _id: string;
   question: string;
-  exampleInput?: string;
-  exampleOutput?: string;
-  constraints?: string;
-  inputFormat?: string;
-  outputFormat?: string;
   answer: string;
 }
 
 export interface MCQAnswer {
   question: string;
   answer: string;
-  correct: boolean;
 }
 
 type ParsedTest = {
@@ -52,7 +49,7 @@ type ParsedTest = {
 
 export function parseTestData(
   input: string,
-  isJSON: boolean = false
+  isJSON: boolean = false,
 ): ParsedTest {
   if (!input) return { name: "", mcqs: [], coding: [] };
 
@@ -87,7 +84,7 @@ export function parseTestData(
 
 export function countUsage(
   generations: Date[],
-  range: "daily" | "weekly" | "monthly"
+  range: "daily" | "weekly" | "monthly",
 ): number {
   const now = new Date();
   let start: number;
@@ -118,7 +115,7 @@ export function handleRouteError(error: unknown) {
         data: null,
         error: error.errors,
       },
-      { status: 400 }
+      { status: 400 },
     );
   } else if (error instanceof mongoose.Error) {
     message = error.message;
@@ -128,12 +125,12 @@ export function handleRouteError(error: unknown) {
         data: null,
         error: error.message,
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
   return NextResponse.json(
     { success: false, data: null, message },
-    { status: 500 }
+    { status: 500 },
   );
 }
 

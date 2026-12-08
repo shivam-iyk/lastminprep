@@ -85,7 +85,7 @@ export default async function ResultsPage({
                     {Math.round(
                       ((mcqScore + codingScore) /
                         (totalMcqs + maxCodingScore)) *
-                        100
+                        100,
                     )}
                     %
                   </div>
@@ -164,8 +164,8 @@ export default async function ResultsPage({
                           coding.marks >= 7
                             ? "bg-green-100 text-green-800 hover:bg-green-100 dark:bg-green-900 dark:text-green-100 dark:hover:bg-green-900"
                             : coding.marks >= 4
-                            ? "bg-yellow-100 text-yellow-800 hover:bg-yellow-100 dark:bg-yellow-900 dark:text-yellow-100 dark:hover:bg-yellow-900"
-                            : "bg-red-100 text-red-800 hover:bg-red-100 dark:bg-red-900 dark:text-red-100 dark:hover:bg-red-900"
+                              ? "bg-yellow-100 text-yellow-800 hover:bg-yellow-100 dark:bg-yellow-900 dark:text-yellow-100 dark:hover:bg-yellow-900"
+                              : "bg-red-100 text-red-800 hover:bg-red-100 dark:bg-red-900 dark:text-red-100 dark:hover:bg-red-900"
                         }`}
                       >
                         {coding.marks}/10 marks

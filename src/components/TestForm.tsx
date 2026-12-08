@@ -49,18 +49,14 @@ function TestForm({
   ) => {
     if (answers.mcqs.length === 0 && answers.coding.length === 0) {
       const mcqsStructure = mcqs.map((question) => ({
+        _id: question._id,
         question: question.question,
         answer: "",
-        correct: false,
       }));
       const codingStructure = coding.map((question) => ({
-        answer: "",
-        exampleInput: question.exampleInput || "",
-        exampleOutput: question.exampleOutput || "",
-        constraints: question.constraints || "",
-        inputFormat: question.inputFormat || "",
-        outputFormat: question.outputFormat || "",
+        _id: question._id,
         question: question.question,
+        answer: "",
       }));
       setAnswers({
         mcqs: mcqsStructure,
@@ -72,7 +68,8 @@ function TestForm({
       setAnswers((prev) => ({
         ...prev,
         coding: prev.coding.map((ans, idx) => {
-          if (idx === index) return { ...ans, answer: value };
+          if (idx === index)
+            return { ...ans, _id: prev.coding[idx]._id, answer: value };
           else return ans;
         }),
       }));
@@ -82,14 +79,20 @@ function TestForm({
         mcqs: prev.mcqs.map((ans, idx) => {
           const optionIndex = parseInt(value);
           if (idx === index && optionIndex >= 0) {
+            const _id = mcqs[index]._id;
             const answer = mcqs[index].options[parseInt(value)];
-            const correct = mcqs[index].answer === answer;
             return {
               ...ans,
+              _id,
               answer,
-              correct,
             };
-          } else return ans;
+          } else if (optionIndex === -1) {
+            return {
+              ...ans,
+              answer: "",
+            };
+          }
+          return ans;
         }),
       }));
     }
@@ -112,6 +115,7 @@ function TestForm({
     const body: { mcqs: MCQAnswer[]; coding: CodingAnswer[] } = {
       mcqs: answers.mcqs,
       coding: answers.coding.map((codingAnswer) => ({
+        _id: codingAnswer._id,
         question: codingAnswer.question,
         answer: codingAnswer.answer,
       })),
